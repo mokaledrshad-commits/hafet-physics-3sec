@@ -102,7 +102,9 @@ function renderTopUser(box) {
       h = '<div class="uchip"><span class="lv">مستوى ' + L.n + ' • ' + L.name + '</span><span class="xp">' + xp + ' نقطة</span><i style="width:' + pct + '%"></i></div>' +
         '<button class="btn sm btn-ghost" id="lo">خروج</button>' + (S.admin ? '<a class="btn sm btn-gold" href="admin.html">لوحة الإدارة</a>' : '');
     } else h = '<button class="btn sm btn-gold" id="li">دخول / حساب جديد</button>';
+    h += '<button class="btn sm btn-primary" id="sub">اشترك • 30 جنيه</button>';
     box.innerHTML = h;
+    var sb2 = $('#sub', box); if (sb2) sb2.onclick = function () { if (window.PX_OPEN_PAY) window.PX_OPEN_PAY(); else location.href = 'ch1.html#pay'; };
     var li = $('#li', box); if (li) li.onclick = function () { authModal(); };
     var lo = $('#lo', box); if (lo) lo.onclick = async function () { await sb.auth.signOut(); await refresh(); };
   }
@@ -247,6 +249,13 @@ async function initChapter(chapterId, lessons) {
     }
     draw(); return v;
   }
+  window.PX_OPEN_PAY = function () {
+    var l = lessons.filter(function (x) { return !x.free; })[0] || lessons[0];
+    var m = el('<div style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);overflow:auto;padding:16px"><div style="max-width:460px;margin:0 auto"><button class="btn sm btn-ghost" id="pcl" style="margin-bottom:8px">إغلاق ✕</button></div></div>');
+    m.firstChild.appendChild(lockedView(l)); document.body.appendChild(m);
+    $('#pcl', m).onclick = function () { m.remove(); };
+  };
+  if (location.hash === '#pay') setTimeout(function () { window.PX_OPEN_PAY(); }, 1200);
   function waLink(t) { return 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(t); }
   async function show() {
     drawTabs(); main.innerHTML = '<p class="note" style="text-align:center">جاري التحميل...</p>';
