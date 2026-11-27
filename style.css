@@ -115,6 +115,21 @@ table.t th{background:var(--bg2);color:var(--gold)}
 #chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 #chat input{flex:1;font-family:inherit;font-size:16px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 #chat form button{font-family:inherit;font-weight:800;background:var(--green);color:#fff;border:0;border-radius:12px;padding:0 16px}
+.gnote{text-align:center;color:var(--gold);border:1px dashed var(--gold-dark);border-radius:12px;padding:10px}
+
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}
+.lhd{font-weight:800;color:var(--gold);margin-bottom:8px}
+.lab svg{width:100%;display:block;border-radius:10px}
+.lst{margin:10px 0;line-height:1.9;min-height:3.6em;direction:rtl}
+.lnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lcnt,.lsc{font-size:13px;color:var(--muted)}
+.lctl{margin:8px 0}.lctl .rs{display:flex;flex-wrap:wrap;gap:6px}
+.lfb{min-height:2em;margin:6px 0;font-weight:700}
+.lgoal{margin-bottom:6px}
+.fcard{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;background:var(--bg2);border:1px solid var(--gold-dark);border-radius:14px;padding:16px;font-size:18px;cursor:pointer;line-height:1.8}
+.fcard.back{border-color:var(--green)}.fcard small{color:var(--muted);font-size:12px}
+.mk{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:10px 12px;cursor:pointer;background:var(--bg2)}
+.mk .mr{display:none;margin-top:6px;color:#8ff0b3}.mk.open .mr{display:block}
 
 .vid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0}
 .vhd{padding:8px 14px;font-weight:800;color:var(--gold);font-size:15px}
