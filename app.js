@@ -140,7 +140,7 @@ function renderQuiz(b, chapter, lessonKey, done) {
     var pct = Math.round(correct / b.qs.length * 100);
     var msg = pct >= 90 ? 'ممتاز، أنت جامد! 🔥' : pct >= 60 ? 'كويس جدا، كمّل 👏' : 'محتاج مراجعة بسيطة للدرس وحاول تاني 💪';
     $('#sc', root).innerHTML = 'النتيجة: ' + correct + ' من ' + b.qs.length + ' (' + pct + '%)<br><small style="color:var(--muted);font-weight:500">' + msg + ' • أفضل نتيجة: ' + rec.best_score + ' • نقاطك من الاختبار: ' + rec.xp + (S.user ? '' : '<br>سجّل دخول علشان تقدمك يتحفظ.') + '</small>';
-    $('#rs', root).style.display = 'block'; if (done) done(rec);
+    $('#rs', root).style.display = 'block'; root.dispatchEvent(new CustomEvent('qdone')); if (done) done(rec);
   }
   $('#rs', root).onclick = function () { build(); root.scrollIntoView({ behavior: 'smooth' }); };
   build();
@@ -170,8 +170,20 @@ function renderBlocks(blocks, sims, chapter, lessonKey, onQuizDone) {
         break;
       case 'quiz': n = renderQuiz(b, chapter, lessonKey, onQuizDone); n.classList.add('block'); break;
     }
-    if (n) wrap.appendChild(n);
+    if (n) { if (b.t === 'quiz' && /^v\d+q$/.test(b.id)) n.setAttribute('data-gate', '1'); wrap.appendChild(n); }
   });
+  (function () {
+    var kids = [].slice.call(wrap.children), gates = [];
+    kids.forEach(function (k, i) { if (k.getAttribute && k.getAttribute('data-gate')) gates.push(i); });
+    gates.forEach(function (gi, gk) {
+      var end = gk + 1 < gates.length ? gates[gk + 1] : kids.length - 1, grp = kids.slice(gi + 1, end + 1);
+      if (!grp.length) return;
+      var note = el('<div class="block gnote">🔒 خلّص أسئلة الفيديو ده عشان تفتح اللي بعده</div>');
+      grp.forEach(function (g) { g.style.display = 'none'; });
+      kids[gi].parentNode.insertBefore(note, kids[gi].nextSibling);
+      kids[gi].addEventListener('qdone', function () { grp.forEach(function (g) { g.style.display = ''; }); note.style.display = 'none'; });
+    });
+  })();
   return wrap;
 }
 function textOf(blocks) {
