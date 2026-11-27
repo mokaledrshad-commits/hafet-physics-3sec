@@ -157,6 +157,7 @@ function renderBlocks(blocks, sims, chapter, lessonKey, onQuizDone) {
       case 'def': n = el('<div class="block def">' + b.x + (b.src ? '<span class="src">' + b.src + '</span>' : '') + '</div>'); break;
       case 'formula': n = el('<div class="block formula">' + b.x + (b.n ? '<small>' + b.n + '</small>' : '') + '</div>'); break;
       case 'video': n = el('<div class="block vidwrap"></div>'); (function (nn, src) { setTimeout(function () { if (window.PXVIDEO1) window.PXVIDEO1(nn, src); }, 0); })(n, b.src); break;
+      case 'lab': n = el('<div class="block labwrap"></div>'); (function (nn, bb) { setTimeout(function () { if (window.PXLAB && PXLAB[bb.kind]) PXLAB[bb.kind](nn, bb); }, 0); })(n, b); break;
       case 'tip': n = el('<div class="block tip">💡 ' + b.x + '</div>'); break;
       case 'warn': n = el('<div class="block warn">⚠️ ' + b.x + '</div>'); break;
       case 'example': n = el('<div class="block example"><h4>' + b.title + '</h4>' + b.steps.map(function (s, i) { return '<div class="step">' + (i ? '' : '<b>') + s + (i ? '' : '</b>') + '</div>'; }).join('') + '<div class="ans">✔ الناتج: ' + b.ans + '</div></div>'); break;
